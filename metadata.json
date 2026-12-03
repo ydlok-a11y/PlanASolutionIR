@@ -1,0 +1,8 @@
+{
+  "name": "Plana Solution - IT & POS Systems for Small Business",
+  "description": "Plana Solution provides turnkey managed IT services, network infrastructure, cybersecurity, and cutting-edge POS hardware for small businesses and startups.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

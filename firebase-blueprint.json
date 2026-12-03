@@ -1,0 +1,141 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile document storing basic account information",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "The unique Firebase Auth UID"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "User's primary email address"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User's display name or full name"
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "URL to the user's avatar"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["customer", "admin"],
+          "description": "Access control role"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp ISO string"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp ISO string"
+        }
+      },
+      "required": ["userId", "email", "role", "createdAt"]
+    },
+    "Inquiry": {
+      "title": "Inquiry",
+      "description": "Service request or POS consultation inquiry submitted by a user",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique inquiry ID"
+        },
+        "userId": {
+          "type": "string",
+          "description": "Author UID if authenticated, or guest identifier"
+        },
+        "fullName": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Full name of the contact person"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 120,
+          "description": "Contact email"
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 30,
+          "description": "Contact phone number"
+        },
+        "companyName": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Business or company name"
+        },
+        "businessType": {
+          "type": "string",
+          "maxLength": 50,
+          "description": "Category of business (e.g. Retail, Cafe, Professional Services)"
+        },
+        "servicesNeeded": {
+          "type": "string",
+          "maxLength": 50,
+          "description": "Type of service requested: it_only, pos_only, both_bundle, emergency"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "Additional project requirements or notes"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "in_review", "contacted", "resolved"],
+          "description": "Current processing status"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp"
+        }
+      },
+      "required": ["fullName", "email", "phone", "companyName", "servicesNeeded", "status"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Admin authorization entry",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "#/entities/UserProfile",
+      "description": "User profiles indexed by UID"
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": "#/entities/Inquiry",
+      "description": "Client service and quote inquiries"
+    },
+    "/admins/{adminId}": {
+      "schema": "#/entities/AdminRecord",
+      "description": "Administrator authorizations for RBAC checks"
+    }
+  }
+}
