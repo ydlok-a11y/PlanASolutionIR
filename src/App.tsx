@@ -6,6 +6,7 @@
 import React, { useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
+import { PosAppSection } from './components/PosAppSection';
 import { Footer } from './components/Footer';
 import { PosSimulatorModal } from './components/PosSimulatorModal';
 import { ContactQuoteModal } from './components/ContactQuoteModal';
@@ -27,6 +28,15 @@ export default function App() {
     setIsConsultationOpen(true);
   };
 
+  const handleScrollToPosApp = () => {
+    const el = document.getElementById('pos-app');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      setIsPosSimulatorOpen(true);
+    }
+  };
+
   return (
     <AuthProvider>
       <div className="min-h-screen bg-[#f0f6fc] text-slate-800 flex flex-col font-sans selection:bg-blue-600 selection:text-white">
@@ -40,7 +50,11 @@ export default function App() {
         <main className="flex-1">
           <Hero
             onOpenConsultation={(need) => handleOpenConsultation(need || 'both_bundle')}
-            onOpenPosSimulator={() => setIsPosSimulatorOpen(true)}
+            onOpenPosSimulator={handleScrollToPosApp}
+          />
+          <PosAppSection
+            onOpenConsultation={(need, notes) => handleOpenConsultation(need || 'pos_only', notes || '')}
+            onOpenFullscreen={() => setIsPosSimulatorOpen(true)}
           />
         </main>
 
