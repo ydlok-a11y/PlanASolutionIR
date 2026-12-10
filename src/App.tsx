@@ -3,10 +3,13 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
-import { PosAppSection } from './components/PosAppSection';
+import { PosPage } from './components/PosPage';
+import { StartupItPage } from './components/StartupItPage';
+import { ProductsPage } from './components/ProductsPage';
+import { ServicesPage } from './components/ServicesPage';
 import { Footer } from './components/Footer';
 import { PosSimulatorModal } from './components/PosSimulatorModal';
 import { ContactQuoteModal } from './components/ContactQuoteModal';
@@ -14,13 +17,44 @@ import { InquiriesPortalModal } from './components/InquiriesPortalModal';
 import { AuthProvider } from './context/AuthContext';
 import { Phone, ArrowUpRight } from 'lucide-react';
 import { COMPANY_INFO } from './data/solutionsData';
+import { PageRoute } from './data/catalogData';
+
+const parseHashToPage = (): PageRoute => {
+  const hash = window.location.hash.replace(/^#\/?/, '').toLowerCase();
+  if (hash === 'pos') return 'pos';
+  if (hash === 'startup' || hash === 'startup-it') return 'startup';
+  if (hash === 'products') return 'products';
+  if (hash === 'services') return 'services';
+  return 'home';
+};
 
 export default function App() {
+  const [currentPage, setCurrentPage] = useState<PageRoute>(parseHashToPage);
   const [isConsultationOpen, setIsConsultationOpen] = useState(false);
   const [isPortalOpen, setIsPortalOpen] = useState(false);
   const [isPosSimulatorOpen, setIsPosSimulatorOpen] = useState(false);
   const [consultationNeed, setConsultationNeed] = useState<'it_only' | 'pos_only' | 'both_bundle' | 'emergency'>('both_bundle');
   const [consultationNotes, setConsultationNotes] = useState('');
+
+  useEffect(() => {
+    const onHashChange = () => {
+      setCurrentPage(parseHashToPage());
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
+  const handleNavigate = (page: PageRoute) => {
+    setCurrentPage(page);
+    if (page === 'home') {
+      window.location.hash = '';
+    } else if (page === 'startup') {
+      window.location.hash = '/startup-it';
+    } else {
+      window.location.hash = `/${page}`;
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   const handleOpenConsultation = (need: 'it_only' | 'pos_only' | 'both_bundle' | 'emergency' = 'both_bundle', notes = '') => {
     setConsultationNeed(need);
@@ -28,38 +62,69 @@ export default function App() {
     setIsConsultationOpen(true);
   };
 
-  const handleScrollToPosApp = () => {
-    const el = document.getElementById('pos-app');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    } else {
-      setIsPosSimulatorOpen(true);
-    }
-  };
-
   return (
     <AuthProvider>
       <div className="min-h-screen bg-[#f0f6fc] text-slate-800 flex flex-col font-sans selection:bg-blue-600 selection:text-white">
         {/* Navigation */}
         <Navbar
+          currentPage={currentPage}
+          onNavigate={handleNavigate}
           onOpenConsultation={(need) => handleOpenConsultation(need || 'both_bundle')}
           onOpenPortal={() => setIsPortalOpen(true)}
         />
 
         {/* Main Content Sections */}
         <main className="flex-1">
-          <Hero
-            onOpenConsultation={(need) => handleOpenConsultation(need || 'both_bundle')}
-            onOpenPosSimulator={handleScrollToPosApp}
-          />
-          <PosAppSection
-            onOpenConsultation={(need, notes) => handleOpenConsultation(need || 'pos_only', notes || '')}
-            onOpenFullscreen={() => setIsPosSimulatorOpen(true)}
-          />
+          {currentPage === 'pos' && (
+            <PosPage
+              onNavigate={handleNavigate}
+              onOpenConsultation={(need, notes) =>
+                handleOpenConsultation(need || 'pos_only', notes || '')
+              }
+              onOpenFullscreen={() => setIsPosSimulatorOpen(true)}
+            />
+          )}
+
+          {currentPage === 'startup' && (
+            <StartupItPage
+              onNavigate={handleNavigate}
+              onOpenConsultation={(need, notes) =>
+                handleOpenConsultation(need || 'both_bundle', notes || '')
+              }
+            />
+          )}
+
+          {currentPage === 'products' && (
+            <ProductsPage
+              onNavigate={handleNavigate}
+              onOpenConsultation={(need, notes) =>
+                handleOpenConsultation(need || 'both_bundle', notes || '')
+              }
+              onOpenPosSimulator={() => handleNavigate('pos')}
+            />
+          )}
+
+          {currentPage === 'services' && (
+            <ServicesPage
+              onNavigate={handleNavigate}
+              onOpenConsultation={(need, notes) =>
+                handleOpenConsultation(need || 'both_bundle', notes || '')
+              }
+            />
+          )}
+
+          {currentPage === 'home' && (
+            <Hero
+              onOpenConsultation={(need) => handleOpenConsultation(need || 'both_bundle')}
+              onOpenPosSimulator={() => handleNavigate('pos')}
+              onNavigate={handleNavigate}
+            />
+          )}
         </main>
 
         {/* Footer */}
         <Footer
+          onNavigate={handleNavigate}
           onOpenConsultation={() => handleOpenConsultation('both_bundle')}
         />
 

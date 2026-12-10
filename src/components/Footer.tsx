@@ -1,12 +1,14 @@
 import React from 'react';
 import { COMPANY_INFO } from '../data/solutionsData';
+import { PageRoute } from '../data/catalogData';
 import { Laptop, Phone, Mail, ArrowRight, Construction } from 'lucide-react';
 
 interface FooterProps {
+  onNavigate: (page: PageRoute) => void;
   onOpenConsultation: () => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ onOpenConsultation }) => {
+export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenConsultation }) => {
   return (
     <footer className="bg-[#e7f1fb] border-t border-blue-200/80 text-slate-600 text-xs">
       {/* Pre-Footer Under Construction Contact Bar */}
@@ -62,15 +64,50 @@ export const Footer: React.FC<FooterProps> = ({ onOpenConsultation }) => {
             </div>
 
             <p className="text-slate-600 text-xs leading-relaxed">
-              Complete IT infrastructure, workstation management, cloud networking, and next-generation POS systems for small businesses and startups.
+              Complete IT infrastructure, office automation, POS systems, CCTV, custom webpages, apps, and PC/IT support for small businesses and startups.
             </p>
           </div>
 
-          {/* Direct Contacts */}
+          {/* Navigation & Direct Contacts */}
           <div className="flex flex-wrap items-center gap-6 text-xs font-semibold">
+            <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-5 text-slate-700">
+              <button
+                onClick={() => onNavigate('home')}
+                className="hover:text-blue-700 transition-colors whitespace-nowrap shrink-0"
+              >
+                Home
+              </button>
+              <button
+                onClick={() => onNavigate('pos')}
+                className="hover:text-blue-700 transition-colors whitespace-nowrap shrink-0"
+              >
+                POS
+              </button>
+              <button
+                onClick={() => onNavigate('startup')}
+                className="hover:text-blue-700 transition-colors whitespace-nowrap shrink-0"
+              >
+                Startup IT
+              </button>
+              <button
+                onClick={() => onNavigate('products')}
+                className="hover:text-blue-700 transition-colors whitespace-nowrap shrink-0"
+              >
+                Products
+              </button>
+              <button
+                onClick={() => onNavigate('services')}
+                className="hover:text-blue-700 transition-colors whitespace-nowrap shrink-0"
+              >
+                Services
+              </button>
+            </nav>
+
+            <span aria-hidden="true" className="text-blue-300 hidden sm:inline">·</span>
+
             <a
               href={`tel:${COMPANY_INFO.phone.replace(/\s+/g, '')}`}
-              className="flex items-center gap-2 text-slate-700 hover:text-blue-700 transition-colors"
+              className="flex items-center gap-2 text-slate-700 hover:text-blue-700 transition-colors whitespace-nowrap shrink-0"
             >
               <Phone className="w-4 h-4 text-blue-600 shrink-0" />
               <span>{COMPANY_INFO.phone}</span>
@@ -78,7 +115,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenConsultation }) => {
 
             <a
               href={`mailto:${COMPANY_INFO.email}`}
-              className="flex items-center gap-2 text-slate-700 hover:text-blue-700 transition-colors"
+              className="flex items-center gap-2 text-slate-700 hover:text-blue-700 transition-colors whitespace-nowrap shrink-0"
             >
               <Mail className="w-4 h-4 text-blue-600 shrink-0" />
               <span>{COMPANY_INFO.email}</span>

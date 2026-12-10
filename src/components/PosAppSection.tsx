@@ -216,7 +216,7 @@ export const PosAppSection: React.FC<PosAppSectionProps> = ({
   return (
     <section
       id="pos-app"
-      className="py-14 sm:py-20 bg-gradient-to-b from-[#e4effb] via-[#edf5fd] to-[#e7f1fb] border-b border-blue-200/80"
+      className="py-8 sm:py-12"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}

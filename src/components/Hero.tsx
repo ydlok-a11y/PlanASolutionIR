@@ -1,15 +1,18 @@
 import React, { useState } from 'react';
-import { ArrowRight, Laptop, Store, CheckCircle2, Play, Phone, Mail, Wifi, ShieldCheck, PhoneCall, Construction } from 'lucide-react';
+import { ArrowRight, Laptop, Store, CheckCircle2, Play, Phone, Mail, Wifi, ShieldCheck, PhoneCall, Construction, Layers } from 'lucide-react';
 import { COMPANY_INFO } from '../data/solutionsData';
+import { PageRoute } from '../data/catalogData';
 
 interface HeroProps {
   onOpenConsultation: (initialNeed?: 'it_only' | 'pos_only' | 'both_bundle') => void;
   onOpenPosSimulator: () => void;
+  onNavigate?: (page: PageRoute) => void;
 }
 
 export const Hero: React.FC<HeroProps> = ({
   onOpenConsultation,
   onOpenPosSimulator,
+  onNavigate,
 }) => {
   const [activeTab, setActiveTab] = useState<'all' | 'it' | 'pos'>('all');
 
@@ -90,7 +93,7 @@ export const Hero: React.FC<HeroProps> = ({
                     : 'text-slate-600 hover:text-blue-600'
                 }`}
               >
-                All-in-One Solution
+                Startup IT Service
               </button>
               <button
                 onClick={() => setActiveTab('it')}
@@ -213,14 +216,18 @@ export const Hero: React.FC<HeroProps> = ({
                 <ArrowRight className="w-4 h-4" />
               </button>
 
-              <button
-                onClick={onOpenPosSimulator}
+              <a
+                href="#/pos"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onOpenPosSimulator();
+                }}
                 className="px-5 py-3.5 rounded-xl bg-white hover:bg-blue-50 text-slate-800 font-bold text-sm border border-blue-200 shadow-xs hover:border-blue-300 transition-all flex items-center gap-2 group"
               >
-                <div className="w-2.5 h-2.5 rounded-full bg-cyan-500 group-hover:animate-ping"></div>
                 <Play className="w-4 h-4 text-blue-600 fill-blue-600" />
-                <span>Test Drive Live POS Demo</span>
-              </button>
+                <span>Open POS Page & Live Demo</span>
+                <ArrowRight className="w-4 h-4 text-blue-600" />
+              </a>
             </div>
           </div>
 
@@ -247,13 +254,17 @@ export const Hero: React.FC<HeroProps> = ({
                     <span>{activeTab === 'it' ? 'Enterprise Startup IT' : 'Plan A Apex Dual-Screen POS'}</span>
                   </div>
 
-                  <button
-                    onClick={onOpenPosSimulator}
+                  <a
+                    href="#/pos"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onOpenPosSimulator();
+                    }}
                     className="absolute bottom-3 right-3 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-lg flex items-center gap-1.5 transition-all"
                   >
                     <Play className="w-3 h-3 fill-white" />
-                    <span>Try Interactive Register</span>
-                  </button>
+                    <span>Open POS Page</span>
+                  </a>
                 </div>
 
                 {/* Card Specs Summary */}
@@ -309,10 +320,20 @@ export const Hero: React.FC<HeroProps> = ({
 
                   {/* Quick Action */}
                   <div className="pt-2 flex items-center justify-between border-t border-slate-100">
-                    <span className="text-xs text-slate-500">Website under construction</span>
+                    <a
+                      href="#/pos"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onOpenPosSimulator();
+                      }}
+                      className="text-xs font-bold text-blue-600 hover:text-blue-700 flex items-center gap-1"
+                    >
+                      <span>Explore POS App & Systems</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </a>
                     <button
                       onClick={() => onOpenConsultation('both_bundle')}
-                      className="text-xs font-bold text-blue-600 hover:text-blue-700 flex items-center gap-1"
+                      className="text-xs font-bold text-slate-700 hover:text-blue-700 flex items-center gap-1"
                     >
                       <span>Inquire Now</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -322,6 +343,29 @@ export const Hero: React.FC<HeroProps> = ({
               </div>
             </div>
           </div>
+        </div>
+
+        {/* End-of-Page All-in-One Solution Link */}
+        <div className="mt-10 pt-6 border-t border-blue-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <p className="text-xs sm:text-sm text-slate-600">
+            Looking for complete office automation, Google Workspace, POS, CCTV, webpage, app, and IT support in one place?
+          </p>
+          <a
+            href="#/startup-it"
+            onClick={(e) => {
+              e.preventDefault();
+              if (onNavigate) {
+                onNavigate('startup');
+              } else {
+                onOpenConsultation('both_bundle');
+              }
+            }}
+            className="px-5 py-3.5 rounded-xl bg-white hover:bg-blue-50 text-slate-800 font-bold text-sm border border-blue-200 shadow-xs hover:border-blue-300 transition-all inline-flex items-center gap-2 group whitespace-nowrap shrink-0"
+          >
+            <Layers className="w-4 h-4 text-blue-600" />
+            <span>Startup IT Service</span>
+            <ArrowRight className="w-4 h-4 text-blue-600" />
+          </a>
         </div>
       </div>
     </section>
