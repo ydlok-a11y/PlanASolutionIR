@@ -90,6 +90,30 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenConsultation }
                 Startup IT
               </button>
               <button
+                onClick={() => onNavigate('cctv')}
+                className="hover:text-blue-700 transition-colors whitespace-nowrap shrink-0"
+              >
+                CCTV
+              </button>
+              <button
+                onClick={() => onNavigate('infrastructure')}
+                className="hover:text-blue-700 transition-colors whitespace-nowrap shrink-0"
+              >
+                Infrastructure
+              </button>
+              <button
+                onClick={() => onNavigate('crm')}
+                className="hover:text-blue-700 transition-colors whitespace-nowrap shrink-0"
+              >
+                CRM
+              </button>
+              <button
+                onClick={() => onNavigate('onestop')}
+                className="hover:text-blue-700 transition-colors whitespace-nowrap shrink-0"
+              >
+                One-Stop
+              </button>
+              <button
                 onClick={() => onNavigate('products')}
                 className="hover:text-blue-700 transition-colors whitespace-nowrap shrink-0"
               >

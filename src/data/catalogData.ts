@@ -1,4 +1,13 @@
-export type PageRoute = 'home' | 'pos' | 'startup' | 'products' | 'services';
+export type PageRoute =
+  | 'home'
+  | 'pos'
+  | 'startup'
+  | 'cctv'
+  | 'infrastructure'
+  | 'crm'
+  | 'onestop'
+  | 'products'
+  | 'services';
 
 export type ProductCategory = 'all' | 'pos' | 'cctv' | 'web_app' | 'hardware';
 

@@ -29,6 +29,10 @@ export const Navbar: React.FC<NavbarProps> = ({
     { id: 'home', label: 'Home' },
     { id: 'pos', label: 'POS' },
     { id: 'startup', label: 'Startup IT' },
+    { id: 'cctv', label: 'CCTV' },
+    { id: 'infrastructure', label: 'Infrastructure' },
+    { id: 'crm', label: 'CRM' },
+    { id: 'onestop', label: 'One-Stop' },
     { id: 'products', label: 'Products' },
     { id: 'services', label: 'Services' },
   ];
@@ -87,7 +91,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           </button>
 
           {/* Zone 2: Clean single-line sub-page links */}
-          <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-7">
+          <nav aria-label="Primary navigation" className="hidden xl:flex items-center gap-4">
             {navItems.map((item) => {
               const isActive = currentPage === item.id;
               return (
@@ -154,7 +158,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
             <button
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className="md:hidden p-2 rounded-lg bg-white border border-blue-200 text-slate-700 hover:text-blue-700"
+              className="xl:hidden p-2 rounded-lg bg-white border border-blue-200 text-slate-700 hover:text-blue-700"
               aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             >
               {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
@@ -164,7 +168,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
         {/* Mobile Navigation Menu */}
         {mobileMenuOpen && (
-          <div className="md:hidden pb-4 pt-2 border-t border-blue-200/70 flex flex-col gap-1.5">
+          <div className="xl:hidden pb-4 pt-2 border-t border-blue-200/70 flex flex-col gap-1.5">
             {navItems.map((item) => {
               const isActive = currentPage === item.id;
               return (

@@ -8,6 +8,10 @@ import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { PosPage } from './components/PosPage';
 import { StartupItPage } from './components/StartupItPage';
+import { CctvPage } from './components/CctvPage';
+import { InfrastructureMaintenancePage } from './components/InfrastructureMaintenancePage';
+import { CrmPage } from './components/CrmPage';
+import { OneStopHubPage } from './components/OneStopHubPage';
 import { ProductsPage } from './components/ProductsPage';
 import { ServicesPage } from './components/ServicesPage';
 import { Footer } from './components/Footer';
@@ -23,6 +27,10 @@ const parseHashToPage = (): PageRoute => {
   const hash = window.location.hash.replace(/^#\/?/, '').toLowerCase();
   if (hash === 'pos') return 'pos';
   if (hash === 'startup' || hash === 'startup-it') return 'startup';
+  if (hash === 'cctv') return 'cctv';
+  if (hash === 'infrastructure' || hash === 'infrastructure-maintenance') return 'infrastructure';
+  if (hash === 'crm') return 'crm';
+  if (hash === 'onestop' || hash === 'one-stop') return 'onestop';
   if (hash === 'products') return 'products';
   if (hash === 'services') return 'services';
   return 'home';
@@ -50,6 +58,10 @@ export default function App() {
       window.location.hash = '';
     } else if (page === 'startup') {
       window.location.hash = '/startup-it';
+    } else if (page === 'infrastructure') {
+      window.location.hash = '/infrastructure-maintenance';
+    } else if (page === 'onestop') {
+      window.location.hash = '/one-stop';
     } else {
       window.location.hash = `/${page}`;
     }
@@ -87,6 +99,42 @@ export default function App() {
 
           {currentPage === 'startup' && (
             <StartupItPage
+              onNavigate={handleNavigate}
+              onOpenConsultation={(need, notes) =>
+                handleOpenConsultation(need || 'both_bundle', notes || '')
+              }
+            />
+          )}
+
+          {currentPage === 'cctv' && (
+            <CctvPage
+              onNavigate={handleNavigate}
+              onOpenConsultation={(need, notes) =>
+                handleOpenConsultation(need || 'it_only', notes || '')
+              }
+            />
+          )}
+
+          {currentPage === 'infrastructure' && (
+            <InfrastructureMaintenancePage
+              onNavigate={handleNavigate}
+              onOpenConsultation={(need, notes) =>
+                handleOpenConsultation(need || 'it_only', notes || '')
+              }
+            />
+          )}
+
+          {currentPage === 'crm' && (
+            <CrmPage
+              onNavigate={handleNavigate}
+              onOpenConsultation={(need, notes) =>
+                handleOpenConsultation(need || 'both_bundle', notes || '')
+              }
+            />
+          )}
+
+          {currentPage === 'onestop' && (
+            <OneStopHubPage
               onNavigate={handleNavigate}
               onOpenConsultation={(need, notes) =>
                 handleOpenConsultation(need || 'both_bundle', notes || '')

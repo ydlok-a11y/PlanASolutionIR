@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowRight, Laptop, Store, CheckCircle2, Play, Phone, Mail, Wifi, ShieldCheck, PhoneCall, Construction, Layers } from 'lucide-react';
+import { ArrowRight, Laptop, Store, CheckCircle2, Play, Phone, Mail, Wifi, ShieldCheck, PhoneCall, Construction, Layers, Camera, Server, BarChart3, Megaphone } from 'lucide-react';
 import { COMPANY_INFO } from '../data/solutionsData';
 import { PageRoute } from '../data/catalogData';
 
@@ -345,27 +345,97 @@ export const Hero: React.FC<HeroProps> = ({
           </div>
         </div>
 
-        {/* End-of-Page All-in-One Solution Link */}
-        <div className="mt-10 pt-6 border-t border-blue-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        {/* End-of-Page Quick Page Links */}
+        <div className="mt-10 pt-6 border-t border-blue-200/80 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <p className="text-xs sm:text-sm text-slate-600">
             Looking for complete office automation, Google Workspace, POS, CCTV, webpage, app, and IT support in one place?
           </p>
-          <a
-            href="#/startup-it"
-            onClick={(e) => {
-              e.preventDefault();
-              if (onNavigate) {
-                onNavigate('startup');
-              } else {
-                onOpenConsultation('both_bundle');
-              }
-            }}
-            className="px-5 py-3.5 rounded-xl bg-white hover:bg-blue-50 text-slate-800 font-bold text-sm border border-blue-200 shadow-xs hover:border-blue-300 transition-all inline-flex items-center gap-2 group whitespace-nowrap shrink-0"
-          >
-            <Layers className="w-4 h-4 text-blue-600" />
-            <span>Startup IT Service</span>
-            <ArrowRight className="w-4 h-4 text-blue-600" />
-          </a>
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <a
+              href="#/startup-it"
+              onClick={(e) => {
+                e.preventDefault();
+                if (onNavigate) {
+                  onNavigate('startup');
+                } else {
+                  onOpenConsultation('both_bundle');
+                }
+              }}
+              className="px-5 py-3.5 rounded-xl bg-white hover:bg-blue-50 text-slate-800 font-bold text-sm border border-blue-200 shadow-xs hover:border-blue-300 transition-all inline-flex items-center gap-2 group whitespace-nowrap shrink-0"
+            >
+              <Layers className="w-4 h-4 text-blue-600" />
+              <span>Startup IT Service</span>
+              <ArrowRight className="w-4 h-4 text-blue-600" />
+            </a>
+
+            <a
+              href="#/cctv"
+              onClick={(e) => {
+                e.preventDefault();
+                if (onNavigate) {
+                  onNavigate('cctv');
+                } else {
+                  onOpenConsultation('it_only');
+                }
+              }}
+              className="px-5 py-3.5 rounded-xl bg-white hover:bg-blue-50 text-slate-800 font-bold text-sm border border-blue-200 shadow-xs hover:border-blue-300 transition-all inline-flex items-center gap-2 group whitespace-nowrap shrink-0"
+            >
+              <Camera className="w-4 h-4 text-blue-600" />
+              <span>CCTV Security Systems</span>
+              <ArrowRight className="w-4 h-4 text-blue-600" />
+            </a>
+
+            <a
+              href="#/infrastructure-maintenance"
+              onClick={(e) => {
+                e.preventDefault();
+                if (onNavigate) {
+                  onNavigate('infrastructure');
+                } else {
+                  onOpenConsultation('it_only');
+                }
+              }}
+              className="px-5 py-3.5 rounded-xl bg-white hover:bg-blue-50 text-slate-800 font-bold text-sm border border-blue-200 shadow-xs hover:border-blue-300 transition-all inline-flex items-center gap-2 group whitespace-nowrap shrink-0"
+            >
+              <Server className="w-4 h-4 text-blue-600" />
+              <span>Infrastructure Maintenance</span>
+              <ArrowRight className="w-4 h-4 text-blue-600" />
+            </a>
+
+            <a
+              href="#/crm"
+              onClick={(e) => {
+                e.preventDefault();
+                if (onNavigate) {
+                  onNavigate('crm');
+                } else {
+                  onOpenConsultation('both_bundle');
+                }
+              }}
+              className="px-5 py-3.5 rounded-xl bg-white hover:bg-blue-50 text-slate-800 font-bold text-sm border border-blue-200 shadow-xs hover:border-blue-300 transition-all inline-flex items-center gap-2 group whitespace-nowrap shrink-0"
+            >
+              <BarChart3 className="w-4 h-4 text-blue-600" />
+              <span>Custom CRM</span>
+              <ArrowRight className="w-4 h-4 text-blue-600" />
+            </a>
+
+            <a
+              href="#/one-stop"
+              onClick={(e) => {
+                e.preventDefault();
+                if (onNavigate) {
+                  onNavigate('onestop');
+                } else {
+                  onOpenConsultation('both_bundle');
+                }
+              }}
+              className="px-5 py-3.5 rounded-xl bg-white hover:bg-blue-50 text-slate-800 font-bold text-sm border border-blue-200 shadow-xs hover:border-blue-300 transition-all inline-flex items-center gap-2 group whitespace-nowrap shrink-0"
+            >
+              <Megaphone className="w-4 h-4 text-blue-600" />
+              <span>One-Stop IT & Marketing</span>
+              <ArrowRight className="w-4 h-4 text-blue-600" />
+            </a>
+          </div>
         </div>
       </div>
     </section>

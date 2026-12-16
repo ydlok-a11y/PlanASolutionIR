@@ -39,6 +39,7 @@ export const ContactQuoteModal: React.FC<ContactQuoteModalProps> = ({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [inquiryId, setInquiryId] = useState('');
+  const [emailStatus, setEmailStatus] = useState<'sent' | 'not_configured' | 'failed'>('sent');
   const [errorMsg, setErrorMsg] = useState('');
 
   useEffect(() => {
@@ -104,14 +105,46 @@ export const ContactQuoteModal: React.FC<ContactQuoteModalProps> = ({
 
     try {
       await setDoc(doc(db, 'inquiries', generatedId), newInquiry);
-      setInquiryId(generatedId);
-      setIsSubmitting(false);
-      setIsSubmitted(true);
     } catch (err: any) {
       setIsSubmitting(false);
       setErrorMsg('Submission error. Please verify your connection.');
       handleFirestoreError(err, OperationType.CREATE, inquiryPath);
+      return;
     }
+
+    try {
+      const notifyRes = await fetch('/api/inquiries/notify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          inquiryId: generatedId,
+          fullName: formData.fullName.trim(),
+          email: formData.email.trim(),
+          phone: formData.phone.trim(),
+          companyName: formData.companyName.trim(),
+          businessType: formData.businessType || 'retail',
+          primaryNeed: formData.primaryNeed || 'both_bundle',
+          posCount: formData.posCount ?? 0,
+          timeframe: formData.timeframe || 'immediate',
+          notes: (formData.notes || '').slice(0, 2000),
+        }),
+      });
+
+      const payload = await notifyRes.json().catch(() => ({}));
+      if (notifyRes.ok && payload.delivered) {
+        setEmailStatus('sent');
+      } else if (payload.configured === false) {
+        setEmailStatus('not_configured');
+      } else {
+        setEmailStatus('failed');
+      }
+    } catch {
+      setEmailStatus('failed');
+    }
+
+    setInquiryId(generatedId);
+    setIsSubmitting(false);
+    setIsSubmitted(true);
   };
 
   const handleReset = () => {
@@ -162,15 +195,27 @@ export const ContactQuoteModal: React.FC<ContactQuoteModalProps> = ({
 
             <div className="p-4 rounded-xl bg-blue-50/70 border border-blue-100 text-left text-xs text-slate-700 space-y-2">
               <p>
-                Thank you, <strong className="text-slate-900">{formData.fullName}</strong>. A Plan A Solution solutions engineer has been assigned to your request for <strong className="text-slate-900">{formData.companyName}</strong>.
+                Thank you, <strong className="text-slate-900">{formData.fullName}</strong>. Your consultation request for <strong className="text-slate-900">{formData.companyName}</strong> has been logged in our system.
               </p>
               <div className="flex items-center gap-2 text-emerald-700 font-medium">
                 <Clock className="w-4 h-4 shrink-0" />
-                <span>Guaranteed engineer response within 2 business hours.</span>
+                <span>Engineer response within 2 business hours.</span>
               </div>
-              <p className="text-slate-500 text-[11px] pt-1 border-t border-blue-200/60">
-                A confirmation copy has been routed to <strong className="text-slate-700">{formData.email}</strong> and dispatched to <strong className="text-blue-700">{COMPANY_INFO.email}</strong>.
-              </p>
+              {emailStatus === 'sent' && (
+                <p className="text-slate-600 text-[11px] pt-1 border-t border-blue-200/60">
+                  Email notification successfully sent to <strong className="text-blue-700">{COMPANY_INFO.email}</strong>.
+                </p>
+              )}
+              {emailStatus === 'not_configured' && (
+                <p className="text-amber-700 text-[11px] pt-1 border-t border-blue-200/60">
+                  Saved in inquiry portal. Live email delivery to <strong className="text-blue-700">{COMPANY_INFO.email}</strong> requires SMTP or Resend credentials in server Secrets.
+                </p>
+              )}
+              {emailStatus === 'failed' && (
+                <p className="text-amber-700 text-[11px] pt-1 border-t border-blue-200/60">
+                  Saved in inquiry portal, but email dispatch to <strong className="text-blue-700">{COMPANY_INFO.email}</strong> could not be completed automatically. Please call {COMPANY_INFO.phone} if urgent.
+                </p>
+              )}
             </div>
 
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
