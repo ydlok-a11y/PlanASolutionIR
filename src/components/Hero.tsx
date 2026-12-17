@@ -346,11 +346,11 @@ export const Hero: React.FC<HeroProps> = ({
         </div>
 
         {/* End-of-Page Quick Page Links */}
-        <div className="mt-10 pt-6 border-t border-blue-200/80 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div className="mt-10 pt-6 border-t border-blue-200/80 flex flex-col gap-4">
           <p className="text-xs sm:text-sm text-slate-600">
             Looking for complete office automation, Google Workspace, POS, CCTV, webpage, app, and IT support in one place?
           </p>
-          <div className="flex flex-wrap items-center gap-3 shrink-0">
+          <div className="flex flex-wrap items-center gap-3">
             <a
               href="#/startup-it"
               onClick={(e) => {
