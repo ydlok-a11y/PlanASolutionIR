@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Phone, Mail, ArrowRight, Laptop, User, LogIn, LogOut, Shield, Menu, X } from 'lucide-react';
+import { Phone, Mail, ArrowRight, User, LogIn, LogOut, Shield, Menu, X } from 'lucide-react';
 import { COMPANY_INFO } from '../data/solutionsData';
 import { PageRoute } from '../data/catalogData';
 import { useAuth } from '../context/AuthContext';
@@ -80,10 +80,13 @@ export const Navbar: React.FC<NavbarProps> = ({
             onClick={() => handleNavClick('home')}
             className="flex items-center gap-2.5 group focus:outline-none text-left whitespace-nowrap shrink-0"
           >
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-cyan-500 p-0.5 shadow-sm">
-              <div className="w-full h-full bg-white rounded-[10px] flex items-center justify-center">
-                <Laptop className="w-4 h-4 text-blue-600" />
-              </div>
+            <div className="w-9 h-9 rounded-xl overflow-hidden shadow-sm border border-blue-200/80 shrink-0 bg-indigo-900">
+              <img
+                src="/assets/aistudio/image_2ad69560.png"
+                alt="Plan A Solution PAS logo"
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-cover scale-[1.42]"
+              />
             </div>
             <span className="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 group-hover:text-blue-600 transition-colors whitespace-nowrap shrink-0">
               PLAN A <span className="text-blue-600">SOLUTION</span>

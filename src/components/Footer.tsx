@@ -1,7 +1,7 @@
 import React from 'react';
 import { COMPANY_INFO } from '../data/solutionsData';
 import { PageRoute } from '../data/catalogData';
-import { Laptop, Phone, Mail, ArrowRight, Construction } from 'lucide-react';
+import { Phone, Mail, ArrowRight, Construction } from 'lucide-react';
 
 interface FooterProps {
   onNavigate: (page: PageRoute) => void;
@@ -53,10 +53,13 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenConsultation }
           {/* Brand Info */}
           <div className="space-y-2 max-w-md">
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-cyan-500 p-0.5 shadow-md">
-                <div className="w-full h-full bg-white rounded-[10px] flex items-center justify-center">
-                  <Laptop className="w-4 h-4 text-blue-600" />
-                </div>
+              <div className="w-8 h-8 rounded-xl overflow-hidden shadow-md border border-blue-200/80 shrink-0 bg-indigo-900">
+                <img
+                  src="/assets/aistudio/image_2ad69560.png"
+                  alt="Plan A Solution PAS logo"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover scale-[1.42]"
+                />
               </div>
               <span className="text-base font-bold tracking-tight text-slate-900">
                 PLAN A <span className="text-blue-600">SOLUTION</span>
