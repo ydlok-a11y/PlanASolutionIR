@@ -43,11 +43,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       <div className="bg-gradient-to-r from-blue-900 via-indigo-900 to-blue-950 text-xs py-1.5 px-4 sm:px-8 text-blue-100">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <span className="text-amber-300 font-semibold whitespace-nowrap shrink-0">
-              Website Under Construction
-            </span>
-            <span className="text-blue-300/40 hidden sm:inline">·</span>
-            <span className="text-blue-200 hidden sm:inline font-medium">
+            <span className="text-blue-200 font-medium">
               IT Services & POS Systems for Small Business
             </span>
           </div>

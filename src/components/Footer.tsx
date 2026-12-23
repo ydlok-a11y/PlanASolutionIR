@@ -1,7 +1,7 @@
 import React from 'react';
 import { COMPANY_INFO } from '../data/solutionsData';
 import { PageRoute } from '../data/catalogData';
-import { Phone, Mail, ArrowRight, Construction } from 'lucide-react';
+import { Phone, Mail, ArrowRight } from 'lucide-react';
 
 interface FooterProps {
   onNavigate: (page: PageRoute) => void;
@@ -11,14 +11,10 @@ interface FooterProps {
 export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenConsultation }) => {
   return (
     <footer className="bg-[#e7f1fb] border-t border-blue-200/80 text-slate-600 text-xs">
-      {/* Pre-Footer Under Construction Contact Bar */}
+      {/* Pre-Footer Contact Bar */}
       <div className="border-b border-blue-900/20 bg-gradient-to-r from-blue-900 via-indigo-900 to-blue-950 py-10 text-white shadow-md">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
           <div className="space-y-1">
-            <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-amber-500/20 text-amber-300 text-xs font-bold mb-1">
-              <Construction className="w-3.5 h-3.5" />
-              <span>Under Construction</span>
-            </div>
             <h3 className="text-xl sm:text-2xl font-bold text-white">
               Need IT Services or POS Hardware Right Away?
             </h3>
@@ -157,11 +153,6 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenConsultation }
           </div>
 
           <div className="flex items-center gap-3 font-medium">
-            <span className="text-amber-700 font-semibold flex items-center gap-1">
-              <Construction className="w-3.5 h-3.5" />
-              <span>Website Under Construction</span>
-            </span>
-            <span>·</span>
             <span>PCI-DSS Compliant</span>
             <span>·</span>
             <span>Business IT & POS Systems</span>

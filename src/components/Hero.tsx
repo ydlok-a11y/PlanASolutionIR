@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowRight, Laptop, Store, CheckCircle2, Play, Phone, Mail, Wifi, ShieldCheck, PhoneCall, Construction, Layers, Camera, Server, BarChart3, Megaphone } from 'lucide-react';
+import { ArrowRight, Laptop, Store, CheckCircle2, Play, Phone, Mail, Wifi, ShieldCheck, PhoneCall, Layers, Camera, Server, BarChart3, Megaphone } from 'lucide-react';
 import { COMPANY_INFO } from '../data/solutionsData';
 import { PageRoute } from '../data/catalogData';
 
@@ -27,43 +27,6 @@ export const Hero: React.FC<HeroProps> = ({
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Under Construction Notice Banner */}
-        <div className="mb-6 p-4 sm:p-5 rounded-2xl bg-amber-500/10 border-2 border-amber-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
-          <div className="flex items-start sm:items-center gap-3">
-            <div className="p-2 rounded-xl bg-amber-500/20 text-amber-700 shrink-0 mt-0.5 sm:mt-0">
-              <Construction className="w-5 h-5" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-bold uppercase tracking-wider text-amber-800">
-                  Website Under Construction
-                </span>
-                <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
-              </div>
-              <p className="text-xs sm:text-sm text-slate-700 mt-0.5">
-                We are currently building and upgrading our new web portal. Our IT services and POS deployments remain fully operational!
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3 shrink-0">
-            <a
-              href={`tel:${COMPANY_INFO.phone.replace(/\s+/g, '')}`}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-amber-200 text-slate-800 text-xs font-bold hover:bg-amber-50 transition-colors shadow-2xs"
-            >
-              <Phone className="w-3.5 h-3.5 text-blue-600" />
-              <span>{COMPANY_INFO.phone}</span>
-            </a>
-            <button
-              onClick={() => onOpenConsultation('both_bundle')}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-all shadow-xs"
-            >
-              <span>Contact Us</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
-          </div>
-        </div>
-
         {/* Main Headline */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <div className="lg:col-span-7 space-y-6">
@@ -129,7 +92,7 @@ export const Hero: React.FC<HeroProps> = ({
                   </div>
                   <div className="flex items-center gap-2.5">
                     <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                    <span><strong>Fail-safe payment gateway:</strong> LTE cellular failover keeps checkout stations running during ISP fiber/cable cuts.</span>
+                    <span><strong>Email, website, or social media setup:</strong> Get your business email, website, and social channels configured and ready for customers.</span>
                   </div>
                   <div className="flex items-center gap-2.5">
                     <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
