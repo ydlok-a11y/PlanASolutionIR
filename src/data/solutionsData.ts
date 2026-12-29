@@ -189,12 +189,12 @@ export const HARDWARE_CATALOG: HardwareItem[] = [
     name: 'Plan A Pocket Go 5.5',
     category: 'mobile',
     subtitle: 'All-in-One Handheld POS & Thermal Printer',
-    description: 'Lightweight handheld powerhouse equipped with an EMV chip reader, contactless NFC antenna, optical barcode scanner, and integrated 58mm thermal receipt printer.',
+    description: 'Lightweight handheld powerhouse equipped with a contactless NFC antenna, optical barcode scanner, and thermal receipt printer.',
     highlight: 'Built-in printer + 4G LTE roaming',
     specs: [
       { label: 'Screen', value: '5.5" HD Sunlight-Readable Touchscreen' },
       { label: 'Payment Acceptance', value: 'EMV Chip, Contactless NFC, Magnetic Stripe' },
-      { label: 'Printer', value: 'Integrated 58mm Thermal, 70mm/s' },
+      { label: 'Printer', value: 'Integrated Thermal Printer, 70mm/s' },
       { label: 'Battery', value: '5200mAh Lithium-Ion (14+ hrs active use)' },
       { label: 'Connectivity', value: '4G LTE SIM Slot + Dual-Band Wi-Fi' }
     ],

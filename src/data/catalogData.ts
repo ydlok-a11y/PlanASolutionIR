@@ -78,11 +78,11 @@ export const PRODUCTS_CATALOG: ProductCatalogEntry[] = [
     category: 'pos',
     categoryLabel: 'POS Systems',
     name: 'Handheld Mobile POS & Receipt Printer',
-    tagline: 'Wireless tableside and line-busting terminal with built-in 58mm thermal printer.',
+    tagline: 'Wireless tableside and line-busting terminal with thermal printer.',
     description:
       'Take orders and accept tap or chip payments anywhere on the floor, patio, or pop-up market. Connects over Wi-Fi and 4G LTE cellular backup.',
     highlights: [
-      'Built-in contactless NFC, EMV chip reader, and barcode scanner',
+      'Built-in contactless NFC and barcode scanner',
       'Integrated high-speed thermal receipt printer',
       'All-day battery with rapid USB-C charging dock',
       'Syncs live with your main Plan A POS register and kitchen display',
